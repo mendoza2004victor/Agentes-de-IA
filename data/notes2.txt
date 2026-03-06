@@ -1,0 +1,2 @@
+Los sistemas distribuidos permiten escalar aplicaciones.
+La tolerancia a fallos es una característica importante.

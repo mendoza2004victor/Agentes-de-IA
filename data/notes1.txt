@@ -1,0 +1,2 @@
+Bases de datos NoSQL permiten manejar información no estructurada.
+MongoDB es un ejemplo muy utilizado en aplicaciones web.

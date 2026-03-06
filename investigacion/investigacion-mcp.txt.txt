@@ -1,0 +1,69 @@
+Investigación: Model Context Protocol (MCP)
+MCP (Model Context Protocol) es un protocolo que permite que un agente de inteligencia artificial pueda interactuar con herramientas externas llamadas tools.
+El objetivo de MCP es permitir que los modelos de IA no solo generen texto, sino que también realicen acciones reales, como:
+leer archivos
+consultar datos
+ejecutar funciones
+interactuar con sistemas locales
+
+Esto hace posible crear agentes autónomos que pueden resolver tareas usando información real.
+
+¿Cuál es su propósito?
+El propósito de MCP es conectar modelos de IA con sistemas externos de forma estructurada y segura.
+En lugar de que la IA invente información, puede:
+descubrir herramientas disponibles
+llamar esas herramientas
+usar los resultados para tomar decisiones
+
+Esto permite crear sistemas agentic, donde el modelo coordina diferentes herramientas para resolver un problema.
+
+¿Qué es un MCP Server?
+Un MCP Server es un servidor que publica herramientas llamadas tools que un agente puede usar.
+Cada tool se define con:
+name → nombre de la herramienta
+description → qué hace
+parameters/schema → qué datos necesita
+output → qué devuelve
+
+Ejemplo de tool:
+
+name: read_note
+description: Lee un archivo de notas
+parameters:
+   file: string
+output:
+   content: string
+
+El agente puede descubrir estas herramientas y ejecutarlas cuando las necesite.
+
+¿Cómo se conecta un cliente o agente?
+Un cliente (agente) se conecta al servidor MCP mediante HTTP o RPC.
+El flujo normal es:
+
+El agente descubre las tools disponibles
+Decide cuál usar según la tarea
+Envía una solicitud con los parámetros
+El servidor ejecuta la tool
+Devuelve el resultado al agente
+
+El agente luego usa ese resultado para continuar su proceso. Seguridad y permisos
+Dar herramientas a un agente puede ser peligroso si no se controlan.
+
+Los riesgos incluyen:
+borrar archivos
+ejecutar comandos del sistema
+modificar datos importantes
+acceso a información sensible
+
+Por eso es importante aplicar medidas de seguridad como:
+limitar las herramientas disponibles
+validar parámetros de entrada
+evitar acciones destructivas
+usar permisos mínimos
+registrar logs de las acciones del agente
+
+En este proyecto las herramientas son seguras porque solo permiten:
+leer archivos
+listar archivos
+contar palabras
+No modifican ni eliminan datos.
